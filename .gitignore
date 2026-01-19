@@ -40,3 +40,7 @@ jspm_packages
 .serverless
 # Sentry Auth Token
 .env.sentry-build-plugin
+
+# Tauri
+src-tauri/target
+src-tauri/Cargo.lock

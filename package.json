@@ -1,39 +1,23 @@
 {
-  "name": "neodash",
-  "version": "2.4.11",
-  "description": "NeoDash - Neo4j Dashboard Builder",
-  "neo4jDesktop": {
-    "apiVersion": "^1.2.0"
-  },
+  "name": "neodash-desktop",
+  "version": "1.0.0",
+  "description": "NeoDash Desktop - Neo4j Dashboard Builder",
   "repository": {
     "type": "git",
-    "url": "https://github.com/neo4j-labs/neodash/"
+    "url": "https://github.com/MacStenk/neodash-desktop"
   },
   "license": "Apache-2.0",
-  "icons": [
-    {
-      "src": "favicon.ico",
-      "type": "ico"
-    },
-    {
-      "src": "favicon.png",
-      "type": "png"
-    }
-  ],
+  "author": "Steven Noack",
   "scripts": {
-    "dev": "yarn webpack-dev-server --mode development",
-    "prod": "yarn webpack-dev-server --mode production",
-    "debug": "yarn --node-options='--inspect' webpack-dev-server --mode development",
-    "build": "yarn webpack --mode production --env production && cp -r public/* dist/",
-    "build-minimal": "yarn webpack --mode production --env production && cp -r public/* dist/",
+    "dev": "npx webpack-dev-server --mode development --port 3000",
+    "build": "npx webpack --mode production --env production && cp -r public/* dist/",
+    "tauri:dev": "npx tauri dev",
+    "tauri:build": "npx tauri build",
+    "tauri:icons": "npx tauri icon",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "lint": "eslint --ext .ts --ext .tsx .",
-    "lint-staged": "lint-staged --config .lintstagedrc.json",
-    "test": "yarn cypress open",
-    "test-headless": "yarn cypress run"
+    "test": "yarn cypress open"
   },
-  "keywords": [],
-  "author": "Neo4j Labs",
   "dependencies": {
     "@azure/openai": "^1.0.0-beta.2",
     "@codemirror/lang-markdown": "^6.1.1",
@@ -59,6 +43,8 @@
     "@nivo/treemap": "^0.83.0",
     "@sentry/react": "^7.57.0",
     "@sentry/webpack-plugin": "^2.7.1",
+    "@tauri-apps/api": "^2.0.0",
+    "ajv": "^8.17.1",
     "babel-runtime": "^6.26.0",
     "chroma-js": "^2.4.2",
     "classnames": "^2.3.1",
@@ -99,7 +85,7 @@
     "remark-gfm": "^3.0.1",
     "reselect": "^4.1.8",
     "tailwindcss": "^3.3.2",
-    "three": "^0.159.0",
+    "three": "^0.168.0",
     "three-spritetext": "^1.8.1",
     "urijs": "^1.19.11",
     "use-neo4j": "^0.3.13",
@@ -118,6 +104,7 @@
     "@emotion/styled": "^11.6.0",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.5.10",
     "@redux-devtools/extension": "^3.2.3",
+    "@tauri-apps/cli": "^2.9.6",
     "@typescript-eslint/eslint-plugin": "^5.42.0",
     "@typescript-eslint/parser": "^5.42.0",
     "babel-loader": "^8.2.3",
@@ -135,13 +122,12 @@
     "lint-staged": "^13.0.3",
     "prettier": "^2.7.1",
     "react-refresh": "^0.14.0",
-    "serverless-finch": "^4.0.0",
     "source-map-loader": "^4.0.0",
     "style-loader": "^1.1.3",
     "styled-components": "^5.3.3",
     "typescript": "^4.8.4",
     "webpack": "^5.77.0",
-    "webpack-cli": "^4.9.1",
-    "webpack-dev-server": "^4.7.3"
+    "webpack-cli": "^4.10.0",
+    "webpack-dev-server": "^4.15.2"
   }
 }
